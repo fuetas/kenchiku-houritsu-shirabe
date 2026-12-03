@@ -1,0 +1,274 @@
+/* 建築 法律しらべ
+   意匠計画: 法令集の「背表紙」を思わせる濃紺の帯＋朱の印を唯一の強い要素にし、
+   本文は和紙色の地に罫線で組む索引・条文の静かな組版に徹する。 */
+:root {
+  --paper: #f5f1e8;
+  --paper-deep: #ede6d6;
+  --ink: #26251f;
+  --muted: #6f6a5c;
+  --navy: #17304f;
+  --navy-deep: #0f2339;
+  --vermilion: #b3371f;
+  --gold: #b9974f;
+  --rule: #d8d0bd;
+  --mark: #ffe08a;
+  --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* 背表紙の帯 */
+.spine {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+  color: #f3efe4;
+  border-bottom: 4px double var(--gold);
+}
+.spine-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 22px 16px 14px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.seal {
+  flex: 0 0 auto;
+  width: 52px; height: 52px;
+  background: var(--vermilion);
+  color: #fff;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 30px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.35);
+}
+.spine h1 {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: .06em;
+  margin: 0;
+  line-height: 1.25;
+}
+.spine p { margin: 2px 0 0; font-size: 13px; color: #c9d2de; }
+.spine p.update-note { color: var(--gold); font-size: 12.5px; letter-spacing: .02em; }
+.mainnav {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 16px 14px;
+  display: flex;
+  gap: 8px;
+}
+.nav-btn {
+  font: inherit;
+  font-size: 14px;
+  color: #e8e4d5;
+  background: transparent;
+  border: 1px solid rgba(232,228,213,.45);
+  border-radius: 999px;
+  padding: 5px 16px;
+  cursor: pointer;
+}
+.nav-btn.is-active { background: #f3efe4; color: var(--navy-deep); border-color: #f3efe4; font-weight: 700; }
+.nav-btn:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+main { max-width: 880px; margin: 0 auto; padding: 20px 16px 48px; }
+
+/* 検索 */
+.searchbox label, .ask-label, #feedback-form label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.searchrow { display: flex; gap: 8px; }
+.searchrow input {
+  flex: 1 1 auto;
+  font: inherit;
+  padding: 12px 14px;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  background: #fffdf7;
+  min-width: 0;
+}
+button {
+  font: inherit;
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 700;
+}
+button:hover { background: var(--navy-deep); }
+.hint { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.lead { margin: 0 0 16px; }
+.loading { color: var(--muted); }
+
+.section-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 6px;
+  margin: 28px 0 6px;
+}
+
+/* テーマと法令の索引（罫線組み） */
+.theme-name {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 22px 0 0;
+  padding: 6px 0 6px 12px;
+  border-left: 5px solid var(--vermilion);
+}
+.law-list { list-style: none; margin: 0; padding: 0; }
+.law-list li { border-bottom: 1px solid var(--rule); }
+.law-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  color: var(--ink);
+  border: none;
+  border-radius: 0;
+  padding: 10px 4px;
+  cursor: pointer;
+  font-weight: 400;
+}
+.law-link:hover { background: var(--paper-deep); }
+.law-title { font-family: var(--serif); font-weight: 700; font-size: 17px; }
+.law-note { display: block; font-size: 13.5px; color: var(--muted); }
+.law-meta { font-size: 12.5px; color: var(--muted); }
+
+/* 検索結果 */
+.result-count { font-weight: 700; margin: 18px 0 4px; }
+.result-item { border-bottom: 1px solid var(--rule); padding: 10px 4px; cursor: pointer; background: none; border-top: none; border-left: none; border-right: none; width: 100%; text-align: left; color: var(--ink); border-radius: 0; font-weight: 400; }
+.result-item:hover { background: var(--paper-deep); }
+.result-head { font-family: var(--serif); font-weight: 700; }
+.result-head .cap { color: var(--vermilion); font-size: 14px; margin-left: 6px; }
+.snippet { display: block; font-size: 14.5px; color: #45423a; margin-top: 2px; }
+mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2px; }
+
+/* 条文リーダー */
+.reader-tools {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--paper);
+  border-bottom: 2px solid var(--gold);
+  padding: 8px 0;
+  margin-bottom: 14px;
+}
+.reader-tools .back-btn { margin-bottom: 0; }
+.art-jump-label { font-size: 13px; color: var(--muted); }
+#art-jump {
+  flex: 1 1 180px;
+  min-width: 0;
+  font-size: 15px;
+  padding: 7px 8px;
+  border: 1px solid var(--navy);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.top-btn { background: none; color: var(--navy); border: 1px solid var(--navy); }
+.top-btn:hover { background: var(--paper-deep); }
+.back-btn { background: none; color: var(--navy); border: 1px solid var(--navy); margin-bottom: 14px; }
+.back-btn:hover { background: var(--paper-deep); }
+#reader-head h2 { font-family: var(--serif); font-size: 26px; margin: 0 0 4px; line-height: 1.4; }
+#reader-head .law-meta { margin-bottom: 8px; }
+.article {
+  border-left: 3px solid var(--rule);
+  padding: 4px 0 4px 14px;
+  margin: 18px 0;
+  scroll-margin-top: 76px;
+}
+.article.is-target { border-left-color: var(--vermilion); background: #fffdf7; }
+.article h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+.article h3 .cap { color: var(--vermilion); font-size: 15px; margin-left: 8px; }
+.article-text {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* 質問で探す */
+#ask-q, #feedback-form input, #feedback-form textarea {
+  width: 100%;
+  font: inherit;
+  padding: 12px 14px;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  background: #fffdf7;
+  margin-bottom: 12px;
+}
+#ask-result { margin-top: 20px; }
+.ask-answer {
+  background: #fffdf7;
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--navy);
+  padding: 14px 16px;
+  white-space: pre-wrap;
+  line-height: 1.85;
+}
+.ask-error { color: var(--vermilion); font-weight: 700; }
+.ref-chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ref-chip {
+  background: var(--paper-deep);
+  color: var(--navy-deep);
+  border: 1px solid var(--gold);
+  font-size: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.ref-chip:hover { background: var(--paper); }
+
+#feedback-form { margin-top: 8px; }
+#feedback-form button { margin-top: 4px; }
+
+footer {
+  border-top: 1px solid var(--rule);
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+footer p { margin: 4px 0; }
+
+@media (max-width: 560px) {
+  .spine h1 { font-size: 25px; }
+  .seal { width: 44px; height: 44px; font-size: 25px; }
+  .searchrow { flex-direction: column; }
+  .searchrow button { width: 100%; }
+  .article-text { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

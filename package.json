@@ -1,0 +1,1 @@
+{"description":"建築 法律しらべ — 建築関係27法令だけを集めた公開法令集（Cloudflare Workers）","devDependencies":{"wrangler":"^4.0.0"},"name":"kenchiku-houritsu-shirabe","private":true,"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev","fetch-laws":"python3 scripts/fetch_laws.py","test":"node test/search.test.mjs"},"type":"module","version":"1.0.0"}

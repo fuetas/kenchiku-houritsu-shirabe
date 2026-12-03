@@ -1,0 +1,11 @@
+name = "kenchiku-houritsu-shirabe"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# 静的アセット（サイト本体と法令データJSON）を Worker から配信する
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# 秘密情報は wrangler secret で登録する（このファイルには書かない）:
+#   npx wrangler secret put GEMINI_API_KEY

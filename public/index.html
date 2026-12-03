@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建築 法律しらべ — 建築関係の法律だけを集めた法令集</title>
+<meta name="description" content="建築基準法・都市計画法・消防法など、建築に関係する27の法律だけを集めた無料の法令集。法令名・キーワード・質問で探せます。法律が改正されたら条文は自動で最新版に更新されます。条文データはe-Gov法令APIによるものです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23B3371F'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='serif'>建</text></svg>">
+</head>
+<body>
+<header class="spine">
+  <div class="spine-inner">
+    <div class="seal" aria-hidden="true">建</div>
+    <div class="spine-titles">
+      <h1>建築 法律しらべ</h1>
+      <p>建築に関係する法律だけを集めた法令集（27法令）</p>
+      <p class="update-note">法律が改正されたら、条文は自動で最新版に更新されます</p>
+    </div>
+  </div>
+  <nav class="mainnav" aria-label="主な機能">
+    <button type="button" data-nav="home" class="nav-btn is-active">さがす</button>
+    <button type="button" data-nav="ask" class="nav-btn">質問で探す</button>
+    <button type="button" data-nav="feedback" class="nav-btn">要望を送る</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ホーム：検索とテーマ一覧 -->
+  <section id="view-home">
+    <div class="searchbox">
+      <label for="q">法令名・キーワードでさがす</label>
+      <div class="searchrow">
+        <input id="q" type="search" inputmode="search" placeholder="例：建築基準法 ／ 耐震 ／ 確認申請" autocomplete="off">
+        <button type="button" id="btn-search">検索</button>
+      </div>
+      <p class="hint">法令名に一致するものと、条文の中に言葉を含むものを探します。言葉をスペースで区切ると、両方を含む条文だけに絞れます。</p>
+    </div>
+
+    <div id="search-results" hidden></div>
+
+    <div id="themes">
+      <h2 class="section-title">テーマから探す</h2>
+      <div id="theme-list"><p class="loading">読み込み中…</p></div>
+    </div>
+  </section>
+
+  <!-- 条文リーダー -->
+  <section id="view-reader" hidden>
+    <div class="reader-tools">
+      <button type="button" class="back-btn" id="btn-back">← もどる</button>
+      <label class="art-jump-label" for="art-jump">第◯条へ</label>
+      <select id="art-jump" aria-label="条文を選んで移動"></select>
+      <button type="button" class="top-btn" id="btn-top">先頭へ</button>
+    </div>
+    <div id="reader-head"></div>
+    <div id="reader-body"></div>
+  </section>
+
+  <!-- 質問で探す -->
+  <section id="view-ask" hidden>
+    <h2 class="section-title">質問で探す</h2>
+    <p class="lead">知りたいことを文章で書くと、関係する条文を探して、条文を根拠に答えます。答えは目安です。最後は必ず条文そのもので確かめてください。</p>
+    <label class="ask-label" for="ask-q">質問</label>
+    <textarea id="ask-q" rows="4" placeholder="例：木造2階建ての住宅を建てるとき、確認申請は必要ですか？"></textarea>
+    <button type="button" id="btn-ask">条文を探して答える</button>
+    <div id="ask-result" aria-live="polite"></div>
+  </section>
+
+  <!-- 要望フォーム -->
+  <section id="view-feedback" hidden>
+    <h2 class="section-title">要望を送る</h2>
+    <p class="lead">「この法律も入れてほしい」「ここが間違っている」など、運営者（そら）への要望を受け付けています。送信ボタンを押すと、お使いのメールアプリが開き、宛先と件名が入った状態でメールを作成できます。</p>
+    <form id="feedback-form">
+      <label for="fb-name">お名前（任意）</label>
+      <input id="fb-name" type="text" autocomplete="name" placeholder="無記名でも送れます">
+      <label for="fb-message">要望・お気づきの点</label>
+      <textarea id="fb-message" rows="6" required placeholder="要望を書いてください"></textarea>
+      <button type="submit">メールアプリで送信する</button>
+    </form>
+    <p class="hint">メールアプリが開かない場合は、<a href="mailto:fueta@muse.ai?subject=%E5%BB%BA%E7%AF%89%20%E6%B3%95%E5%BE%8B%E3%81%97%E3%82%89%E3%81%B9%E3%81%B8%E3%81%AE%E8%A6%81%E6%9C%9B">fueta@muse.ai</a> 宛に直接メールしてください（件名：建築 法律しらべへの要望）。</p>
+  </section>
+</main>
+
+<footer>
+  <p>条文データの出典：e-Gov法令検索（デジタル庁）。収録した法律が改正された場合は、自動で最新版に更新されます。このサイトは個人が運営する参考資料で、法的助言を行うものではありません。</p>
+  <p>※このサイトは Muse にて自動作成されています</p>
+  <p id="data-info"></p>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
