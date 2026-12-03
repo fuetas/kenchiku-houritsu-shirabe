@@ -53,7 +53,7 @@ npx wrangler secret put GEMINI_API_KEY   # 「質問で探す」用。既存のG
 npm run deploy
 ```
 
-- 公開URLは `https://kenchiku-houritsu-shirabe.<アカウント>.workers.dev` になります。
+- 公開URLは `https://kenchiku-houritsu-shirabe.fuetas.workers.dev` です。
 - `GEMINI_API_KEY` を未設定でもサイトは動き、「質問で探す」だけが「準備中」の案内になります。
 - Gemini無料枠の上限（429）に当たると、利用者には「本日の利用上限に達しました」と表示されます。
 - 要望フォームはサーバー送信ではなく、利用者のメールアプリを `mailto:fueta@muse.ai`（件名「建築 法律しらべへの要望」）で開く方式です。
